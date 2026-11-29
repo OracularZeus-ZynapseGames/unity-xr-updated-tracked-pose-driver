@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.InputSystem.XR;
 
-[AddComponentMenu("XR/Updated Tracked Pose Driver")]
+[AddComponentMenu("XR/Updated Tracked Pose Driver (Input System)")]
 public class UpdatedTrackedPoseDriverInputSystem : MonoBehaviour
 {
     [Header("Transfer")]
