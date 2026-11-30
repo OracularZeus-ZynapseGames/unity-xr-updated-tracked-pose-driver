@@ -28,7 +28,7 @@ public class UpdatedTrackedPoseDriverInputSystem : MonoBehaviour
         rotationInput = original.rotationInput;
         trackingStateInput = original.trackingStateInput;
 
-        if (deleteOriginal) Destroy(original);
+        if (deleteOriginal) DestroyImmediate(original);
     }
 
     public enum TrackingType
