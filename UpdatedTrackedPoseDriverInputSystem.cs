@@ -1,4 +1,7 @@
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.InputSystem.XR;
@@ -8,7 +11,7 @@ public class UpdatedTrackedPoseDriverInputSystem : MonoBehaviour
 {
     [Header("Transfer")]
     [SerializeField] bool deleteOriginal = true;
-    [SerializeField, Tooltip("If theres a TrackedPoseDriver, press this while in editor to transfer values to this.")] bool copySettingsFromTrackedPoseDriver;
+    [SerializeField] bool copySettingsFromTrackedPoseDriver;
 
     void OnValidate()
     {
@@ -28,7 +31,19 @@ public class UpdatedTrackedPoseDriverInputSystem : MonoBehaviour
         rotationInput = original.rotationInput;
         trackingStateInput = original.trackingStateInput;
 
-        if (deleteOriginal) DestroyImmediate(original);
+        // delay DestroyImmediate to AFTER OnValidate, as unity doesn't allow DestroyImmediate in OnValidate directly
+        if (deleteOriginal)
+        {
+        #if UNITY_EDITOR
+            EditorApplication.delayCall += () =>
+            {
+                if (original != null)
+                    DestroyImmediate(original);
+            };
+        #endif
+        }
+
+        Debug.Log("Transfered the values from the original TrackedPoseDriver to the UpdatedTrackedPoseDriver" + (deleteOriginal ? " and removed the original." : "."));
     }
 
     public enum TrackingType
@@ -56,7 +71,7 @@ public class UpdatedTrackedPoseDriverInputSystem : MonoBehaviour
     [Header("Offsets")]
     [SerializeField] Vector3 positionOffset;
     [SerializeField] Vector3 rotationOffset;
-    
+
     Vector3 position;
     Quaternion rotation;
 
